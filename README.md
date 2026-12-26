@@ -80,7 +80,7 @@ worker threads, three feeds at a time, never on the UI thread.
   background: only on start (if enabled and stale), on Refresh (at most once a minute per feed),
   and when you ask for a full text.
 - Privacy: requests go from the device to the sites you subscribed to, as with a browser, with
-  the User-Agent `rosie-feeds/<version> (+https://github.com/tahuffman1s/rosie-apps)`. No
+  the User-Agent `rosie-feeds/<version> (+https://github.com/tahuffman1s/rosie-feeds)`. No
   cookies are kept, images are not loaded, scripts are not run.
 - States: Wi-Fi off (saved articles, "Turn on Wi-Fi" button, refresh once connected), waiting
   for Wi-Fi, not connected, clock not set (before 2024: no secure request is made and the
@@ -134,28 +134,35 @@ the data folder); export writes `feeds.opml` there.
 From the simulator with made-up sites (`FEEDS_DEMO=<scene>`, scripts in `sim/`, fixtures in
 `tests/fixtures/`):
 
-![feeds](../../docs/screenshots/feeds-home.png)
-![all articles](../../docs/screenshots/feeds-list.png)
-![one feed](../../docs/screenshots/feeds-feed.png)
-![article](../../docs/screenshots/feeds-article.png)
-![second page](../../docs/screenshots/feeds-article-2.png)
-![full text](../../docs/screenshots/feeds-fulltext.png)
-![browse feeds](../../docs/screenshots/feeds-browse.png)
-![a topic](../../docs/screenshots/feeds-topic.png)
-![words look in the directory](../../docs/screenshots/feeds-words.png)
-![add a feed](../../docs/screenshots/feeds-add.png)
-![typing](../../docs/screenshots/feeds-add-kb.png)
-![feeds found](../../docs/screenshots/feeds-found.png)
-![none found](../../docs/screenshots/feeds-notfound.png)
-![feed details](../../docs/screenshots/feeds-info.png)
-![remove](../../docs/screenshots/feeds-confirm.png)
-![settings](../../docs/screenshots/feeds-settings.png)
-![offline](../../docs/screenshots/feeds-offline.png)
-![clock not set](../../docs/screenshots/feeds-clock.png)
-![error](../../docs/screenshots/feeds-error.png)
-![first start](../../docs/screenshots/feeds-empty.png)
+![feeds](docs/screenshots/feeds-home.png)
+![all articles](docs/screenshots/feeds-list.png)
+![one feed](docs/screenshots/feeds-feed.png)
+![article](docs/screenshots/feeds-article.png)
+![second page](docs/screenshots/feeds-article-2.png)
+![full text](docs/screenshots/feeds-fulltext.png)
+![browse feeds](docs/screenshots/feeds-browse.png)
+![a topic](docs/screenshots/feeds-topic.png)
+![words look in the directory](docs/screenshots/feeds-words.png)
+![add a feed](docs/screenshots/feeds-add.png)
+![typing](docs/screenshots/feeds-add-kb.png)
+![feeds found](docs/screenshots/feeds-found.png)
+![none found](docs/screenshots/feeds-notfound.png)
+![feed details](docs/screenshots/feeds-info.png)
+![remove](docs/screenshots/feeds-confirm.png)
+![settings](docs/screenshots/feeds-settings.png)
+![offline](docs/screenshots/feeds-offline.png)
+![clock not set](docs/screenshots/feeds-clock.png)
+![error](docs/screenshots/feeds-error.png)
+![first start](docs/screenshots/feeds-empty.png)
 
 ```
 ROSIE_PLATFORM=sim ROSIE_APP_DATA=$(mktemp -d) ROSIE_SIM_ROOT=$(mktemp -d) ROSIE_BOOKS=$(mktemp -d) FEEDS_DEMO=found \
-  ROSIE_SIM_SCRIPT=apps/feeds/sim/found.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-feeds
+  ROSIE_SIM_SCRIPT=sim/found.txt ROSIE_SIM_OUT=out.png cargo run -p rosie-feeds
 ```
+
+## Releases
+
+A push to `main` with a new version in `app.toml` (and the same in `Cargo.toml`) is tested, built and
+released here as `v<version>` by the workflow all of Rosie's apps share
+([rosie-apps](https://github.com/tahuffman1s/rosie-apps), `app.yml`). Rosie's store, whose signed
+index rosie-apps keeps, takes the latest release from here.
