@@ -1,6 +1,6 @@
 id          = "eros.feeds"
 name        = "Feeds"
-version     = "0.2.1"
+version     = "0.2.2"
 exec        = "bin/feeds"
 icon        = "icon.svg"
 min_rosie   = "0.1.0"
